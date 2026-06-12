@@ -27,11 +27,11 @@
                             <p><strong>المنصب:</strong> {{ $employee->fonction }}</p>
                             <p><strong>المصلحة:</strong> {{ $employee->service }}</p>
                             <p><strong>السلم:</strong> {{ $employee->grade }}</p>
-                            <p><strong>الحالة:</strong> 
-                                <span class="badge" style="background-color: {{ 
-                                    $employee->statut_administratif == 'مثبت' ? '#198754' : 
-                                    ($employee->statut_administratif == 'متدرب' ? '#0dcaf0' : 
-                                    ($employee->statut_administratif == 'عقد' ? '#ffc107' : '#6c757d')) 
+                            <p><strong>الحالة:</strong>
+                                <span class="badge" style="background-color: {{
+                                    $employee->statut_administratif == 'مثبت' ? '#198754' :
+                                    ($employee->statut_administratif == 'متدرب' ? '#0dcaf0' :
+                                    ($employee->statut_administratif == 'عقد' ? '#ffc107' : '#6c757d'))
                                 }}">
                                     {{ $employee->statut_administratif }}
                                 </span>
@@ -64,11 +64,11 @@
                                 <td>{{ $cert->certificateType->name ?? 'نوع غير معروف' }}</td>
                                 <td>{{ $cert->created_at?->format('d/m/Y H:i') ?? '--/--/---- --:--' }}</td>
                                 <td>
-                                    <a href="{{ route('admin.certificates.print', $cert) }}" 
+                                    <a href="{{ route('admin.certificates.print', $cert) }}"
                                        class="btn btn-outline-primary btn-sm" target="_blank" title="معاينة">
                                         <i class="fas fa-eye"></i> معاينة
                                     </a>
-                                    <a href="{{ route('admin.certificates.download', $cert) }}" 
+                                    <a href="{{ route('admin.certificates.download', $cert) }}"
                                        class="btn btn-outline-success btn-sm" title="تحميل">
                                         <i class="fas fa-download"></i> تحميل
                                     </a>
@@ -95,10 +95,16 @@
                 </div>
                 <div class="list-group list-group-flush" id="certificatesList">
                     @forelse($certificateTypes as $type)
-                        <button type="button" class="list-group-item list-group-item-action text-end"
-                                data-type-id="{{ $type->id }}" onclick="previewCertificate({{ $employee->id }}, {{ $type->id }})">
-                            <i class="fas fa-certificate"></i> {{ $type->name }}
-                        </button>
+                        <a href="{{ route('admin.certificates.preview.page', [
+        'employee' => $employee->id,
+        'certificateType' => $type->id
+    ]) }}"
+   class="list-group-item list-group-item-action text-end"
+   target="_blank">
+
+    <i class="fas fa-eye"></i>
+    {{ $type->name }}
+</a>
                     @empty
                         <div class="list-group-item text-center text-muted">لا توجد أنواع شواهد</div>
                     @endforelse
@@ -136,8 +142,13 @@
 
 <script>
 function previewCertificate(employeeId, typeId) {
+    window.open(
+        `/admin/certificates/preview/${employeeId}/${typeId}`,
+        '_blank'
+    );
+}
     document.getElementById('certificateTypeId').value = typeId;
-    
+
     fetch('{{ route("admin.certificates.preview") }}', {
         method: 'POST',
         headers: {

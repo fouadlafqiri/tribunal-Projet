@@ -39,12 +39,12 @@
 </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ Route::is('employees.*') ? 'active' : '' }}" href="{{ route('admin.employees.index') }}">
+                    <a class="nav-link {{ Route::is('admin.employees.*') ? 'active' : '' }}" href="{{ route('admin.employees.index') }}">
                         <i class="fas fa-users"></i> {{ __('messages.sidebar.employees') }}
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ Route::is('settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
+                    <a class="nav-link {{ Route::is('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}">
                         <i class="fas fa-cog"></i> {{ __('messages.sidebar.settings') }}
                     </a>
                 </li>

@@ -1,7 +1,41 @@
 <?php
 
 return [
+
     'system_title' => 'نظام إدارة الشواهد الإدارية',
+
+    'locale' => [
+        'french' => 'Français',
+        'arabic' => 'العربية',
+    ],
+
+    'dashboard' => [
+        'title' => 'لوحة التحكم',
+        'subtitle' => 'عرض سريع لأحدث الموظفين والشواهد',
+        'search' => 'بحث',
+        'search_placeholder' => 'ابحث بالاسم أو رقم التأجير...',
+    ],
+
+    'employees' => [
+        'title' => 'إدارة الموظفين',
+        'list' => 'قائمة الموظفين',
+        'create' => 'إضافة موظف جديد',
+        'edit' => 'تعديل موظف',
+        'show' => 'عرض الموظف',
+        'delete' => 'حذف الموظف',
+        'no_data' => 'لا توجد بيانات',
+        'matricule' => 'رقم التأجير',
+        'cin' => 'CIN',
+        'position' => 'المنصب',
+        'service' => 'المصلحة',
+        'status' => 'الحالة',
+        'view' => 'عرض',
+        'confirm_delete' => 'هل تريد حذف الموظف :name؟',
+    ],
+
+    'settings' => [
+        'title' => 'الإعدادات',
+    ],
 
     'sidebar' => [
         'dashboard' => 'لوحة التحكم',
@@ -10,38 +44,21 @@ return [
         'logout' => 'تسجيل الخروج',
     ],
 
-    'locale' => [
-        'french' => 'Français',
-        'arabic' => 'العربية',
-    ],
-
-    'title' => [
-        'dashboard' => 'لوحة التحكم',
-    ],
-
-    'dashboard' => [
-        'subtitle' => 'عرض سريع لأحدث الموظفين والشواهد',
-        'search' => 'بحث',
-        'search_placeholder' => 'ابحث بالاسم أو رقم التأجير...',
-    ],
-
     'stats' => [
         'total_employees' => 'إجمالي الموظفين',
         'total_certificates' => 'إجمالي الشواهد',
     ],
 
-    'employees' => [
-        'list' => 'قائمة الموظفين',
-        'no_data' => 'لا توجد بيانات',
-        'create' => 'إضافة موظف جديد',
-        'matricule' => 'رقم التأجير',
-        'cin' => 'CIN',
-        'position' => 'المنصب',
-        'service' => 'المصلحة',
-        'status' => 'الحالة',
-        'view' => 'عرض',
+    'buttons' => [
+        'save' => 'حفظ',
+        'cancel' => 'إلغاء',
         'edit' => 'تعديل',
         'delete' => 'حذف',
-        'confirm_delete' => 'هل تريد حذف الموظف :name؟',
+        'search' => 'بحث',
+        'preview' => 'معاينة',
+        'print' => 'طباعة',
+        'download' => 'تحميل',
+        'create' => 'إنشاء',
     ],
+
 ];
